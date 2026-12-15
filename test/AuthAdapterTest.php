@@ -34,6 +34,7 @@ namespace OpusTest\Security;
 use Opus\Common\Account;
 use Opus\Db\Util\DatabaseHelper;
 use Opus\Security\AuthAdapter;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Zend_Auth_Result;
 
@@ -106,8 +107,8 @@ class AuthAdapterTest extends TestCase
      * @param string $login    Login credentials.
      * @param string $password Password credentials.
      * @param int    $code     Expected\Zend_Auth_Result code.
-     * @dataProvider invalidCredentialsDataProvider
      */
+    #[DataProvider('invalidCredentialsDataProvider')]
     public function testFailingAuthentication($login, $password, $code)
     {
         $this->authAdapter->setCredentials($login, $password);
